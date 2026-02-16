@@ -50,20 +50,29 @@ exports.createUsuario = async (req, res) => {
 exports.login = async (req, res) => {
     try {
         const { email, password } = req.body;
-        // Solo permite loguear si el status es 'active'
+
         const usuario = await Usuario.findOne({ email, status: 'active' });
-        if (!usuario) return res.status(400).json({ msg: 'Usuario no encontrado o inactivo' });
+        if (!usuario) return res.status(400).json({ msg: 'Usuario no encontrado' });
 
         const validPass = await bcrypt.compare(password, usuario.password);
         if (!validPass) return res.status(400).json({ msg: 'Contraseña incorrecta' });
 
         const token = jwt.sign(
-            { id: usuario._id, rol: usuario.rol, email: usuario.email }, 
-            process.env.JWT_SECRET || 'secret_key', 
+            { id: usuario._id, rol: usuario.rol, email: usuario.email },
+            process.env.JWT_SECRET || 'secret_key',
             { expiresIn: '8h' }
         );
 
-        res.json({ token, msg: "Bienvenido " + usuario.nombre, rol: usuario.rol });
+        res.json({
+            token,
+            usuario: {
+                _id: usuario._id,
+                nombre: usuario.nombre,
+                email: usuario.email,
+                rol: usuario.rol
+            }
+        });
+
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -111,7 +120,7 @@ exports.updateUsuario = async (req, res) => {
 
 exports.changePasswordUsuario = async (req, res) => {
     try {
-        const { id } = req.user;
+        const { id } = req.usuario;
         if(id !== req.params.id) {
             return res.status(403).json({ msg: 'No tienes permiso para cambiar esta contraseña' });
         }

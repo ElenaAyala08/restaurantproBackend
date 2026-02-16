@@ -30,7 +30,7 @@ const reporteSchema = new mongoose.Schema({
     },
     generadoPor: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
+        ref: 'Usuario',
         required: [true, 'El usuario que genera el reporte es obligatorio']
     }
 }, { timestamps: true });

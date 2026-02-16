@@ -30,7 +30,7 @@ exports.getMesa = async (req, res) => {
         let query = {};
         
         if (numero) query.numero = numero;
-        if (estado) query.estado = estado; // Para filtrar por disponible, ocupada o reservada
+        if (estado) query.estado = estado; 
 
         const mesas = await Mesa.find(query);
         res.json(mesas);

@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const userSchema = new mongoose.Schema({
+const usuarioSchema = new mongoose.Schema({
     nombre: { 
         type: String, 
         required: [true, 'El nombre completo es obligatorio'] 
@@ -37,4 +37,4 @@ const userSchema = new mongoose.Schema({
     }
 });
 
-module.exports = mongoose.model('Usuario', userSchema);
+module.exports = mongoose.model('Usuario', usuarioSchema);
